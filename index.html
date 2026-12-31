@@ -54,6 +54,8 @@ summary{cursor:pointer}
 <p class="mute">২২ সেপ্টেম্বর ২০২৬ থেকে কার্যকর ডিজেলচালিত গাড়ির সরকারি হার: বাস ২.৭০ টাকা/কিমি (সর্বনিম্ন ১০), মিনিবাস ২.৬০ টাকা/কিমি (সরকারি সর্বনিম্ন ৮; হিসাবে যাত্রীর জানানো ৫ ধরা হয়েছে)। গ্যাসচালিত গাড়িতে এই নতুন হার প্রযোজ্য নয়। </p>
 </section>
 
+<section><h2>ভাড়ার তালিকা</h2><div id="fares" style="display:flex;flex-direction:column;gap:8px"></div></section>
+
 <section><h2>গাড়ির ধরন</h2><div id="types" style="display:flex;flex-direction:column;gap:8px"></div></section>
 
 <section><h2>সব রুট</h2><div id="all" style="display:flex;flex-direction:column;gap:8px"></div></section>
@@ -143,6 +145,7 @@ function search(){
   const c=el("div","item");c.append(el("p","mute",o.m+"-এ গাড়ি বদলান"),leg(o.x,a,o.m),leg(o.y,o.m,b));out.append(c);if(seen.size===4)break}
 }
 function calc(){const k=+$("km").value;$("fare").textContent=k>0?"বাস: আনুমানিক "+bn(fare(k,"বাস"))+" টাকা · মিনিবাস: আনুমানিক "+bn(fare(k,"মিনিবাস"))+" টাকা":"দূরত্ব লিখুন।"}
+for(const u of U){const c=el("div","item");c.append(el("p","",u[0]+" ↔ "+u[1]),el("p","mute",u[3]+" · "+bn(u[2])+" টাকা"+(u[4]?" ("+u[4]+")":"")));c.firstChild.style.fontWeight="600";$("fares").append(c)}
 for(const t in ART){if(t==="টেম্পু")continue;const c=el("div","item");c.append(icon(t),el("span","",t));$("types").append(c)}
 for(const r of R){const d=el("details","item"),s=el("summary");s.append(icon(r.type),el("span","no",r.type+" "+r.no),r.s[0]+" – "+r.s.at(-1)+(r.note?" ("+r.note+")":""));
  d.append(s,el("p","stops",r.s.join(" → ")));
