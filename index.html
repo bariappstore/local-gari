@@ -33,19 +33,44 @@ button{background:var(--accent);color:var(--on);border:0;font-weight:600;cursor:
 .stops{margin-top:6px}
 .pic{display:inline-block;vertical-align:middle;margin-right:8px}
 summary{cursor:pointer}
+body{padding-bottom:96px}
+.hero{border-radius:16px;overflow:hidden;background:#0b6e69;color:#fff}
+.hero svg{display:block;width:100%;height:auto}
+.hero div{padding:10px 14px}.hero p{color:#d9f2ef;font-size:.9rem}
+.page{display:flex;flex-direction:column;gap:28px}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;gap:6px;background:var(--card);border-top:1px solid var(--line);padding:8px max(8px,env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px))}
+nav button{background:transparent;color:var(--mute);line-height:1.3}
+nav button[aria-selected="true"]{background:var(--accent);color:var(--on)}
+.combo{position:relative}
+.sug{position:absolute;left:0;right:0;top:100%;z-index:15;background:var(--card);border:1px solid var(--accent);border-radius:8px;max-height:230px;overflow:auto}
+.sug button{background:none;color:var(--fg);text-align:left;border-radius:0;font-weight:400;border-bottom:1px solid var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{width:auto;padding:4px 14px;border-radius:99px;background:var(--card);color:var(--fg);border:1px solid var(--line);font-weight:500}
+.way{list-style:none;margin:8px 0;padding:0}
+.way li{position:relative;padding:1px 0 1px 24px}
+.way li::before{content:"";position:absolute;left:5px;top:10px;width:9px;height:9px;border-radius:50%;background:var(--card);border:2px solid var(--accent);z-index:1}
+.way li:not(:last-child)::after{content:"";position:absolute;left:10px;top:18px;bottom:-12px;width:3px;background:var(--accent)}
+.way li:first-child,.way li:last-child{font-weight:600}
+.way li:first-child::before,.way li:last-child::before{background:var(--accent)}
+.fare{border-top:1px dashed var(--line);padding-top:8px}
+.fare b{font-size:1.5rem;font-family:"Baloo Da 2",sans-serif;color:var(--accent)}
 </style>
 <main>
-<header><h1>লোকাল গাড়ি</h1><p class="mute">বাস, মিনিবাস, লেগুনা (হিউম্যান হলার) ও টেম্পুর রুট। এটি প্রথম সংস্করণ, তথ্য এখনো রাস্তায় যাচাই করা হয়নি।</p></header>
+<div class="page" id="p-find">
+<header class="hero"><svg viewBox="0 0 360 110" aria-hidden="true"><rect width="360" height="110" fill="#bfe6f2"/><circle cx="310" cy="24" r="13" fill="#ffd34d"/><path d="M0 72Q45 26 95 68Q140 34 200 72Q260 40 360 70V110H0Z" fill="#2f8f5b"/><path d="M200 72H360M262 72V34M262 36L215 72M262 36L240 72M262 36L284 72M262 36L315 72" stroke="#e8f1f1" stroke-width="2.5" fill="none"/><rect y="74" width="360" height="12" fill="#2d7fb0"/><rect y="86" width="360" height="24" fill="#47555a"/><path d="M0 98H360" stroke="#fff" stroke-width="2" stroke-dasharray="14 12"/><g transform="translate(40 58)"><rect width="96" height="34" rx="7" fill="#f4f1e8"/><rect width="96" height="6" rx="3" fill="#d9493a"/><rect y="23" width="96" height="11" fill="#1e8a4c"/><path d="M8 9h14v11H8zM28 9h14v11H28zM48 9h14v11H48zM68 9h20v11H68z" fill="#3d5560"/><circle cx="20" cy="35" r="7" fill="#222"/><circle cx="76" cy="35" r="7" fill="#222"/></g></svg><div><h1>লোকাল গাড়ি</h1><p>চট্টগ্রামে কোন গাড়ি কোথায় যায়, ভাড়া কত</p></div></header>
 <p role="note" style="background:var(--tag);color:var(--tagfg);border-radius:10px;padding:12px;margin:0;font-weight:600">⚠️ বাসে নিজের মোবাইল ও মানিব্যাগ সাবধান।</p>
 
 <section aria-label="রুট খোঁজা">
 <h2>কোথা থেকে কোথায় যাবেন?</h2>
-<div><label for="from">কোথা থেকে</label><select id="from"></select></div>
-<div><label for="to">কোথায়</label><select id="to"></select></div>
+<div class="combo"><label for="from">কোথা থেকে</label><input id="from" autocomplete="off" placeholder="লিখুন, যেমন: বহ"><div class="sug" id="from-s" hidden></div></div>
+<div class="combo"><label for="to">কোথায়</label><input id="to" autocomplete="off" placeholder="লিখুন, যেমন: জিই"><div class="sug" id="to-s" hidden></div></div>
+<div><p class="mute" id="chiplabel"></p><div class="chips" id="chips"></div></div>
 <button id="swap" type="button">উল্টো দিকে</button>
 <div id="out" aria-live="polite" style="display:flex;flex-direction:column;gap:10px"></div>
 </section>
 
+</div>
+<div class="page" id="p-fare" hidden>
 <section>
 <h2>ভাড়া হিসাব</h2>
 <div class="item"><p><b>উঠানামা ভাড়া (যাত্রীর দেওয়া তথ্য)</b></p><p>বড় বাস ১০ টাকা · মিনিবাস ৫ টাকা · মাহিন্দ্রা টেম্পু ১০ টাকা · লেগুনা ১০ টাকা · লম্বা টেম্পু ৫ টাকা</p><p class="mute">ব্যতিক্রম আছে। চকবাজার–বড়পোল লেগুনায় কাছে নামলে ৫ টাকা, অনেকে ১০ টাকাও নেয়।</p></div>
@@ -63,6 +88,8 @@ summary{cursor:pointer}
 <div id="cf" class="item" aria-live="polite"></div>
 <p class="mute">বিআরটিএর ২৩ এপ্রিল ২০২৬ তারিখের চার্ট (ডিজেলচালিত, প্রতি কিমি ২.৫৩ টাকা)। ২২ সেপ্টেম্বর থেকে হার ২.৭০ টাকা হওয়ায় এখন কিছুটা বেশি নিতে পারে। চার্টে রুট থাকা মানেই ওই পথে এখন বাস চলছে, তা নয়।</p></section>
 
+</div>
+<div class="page" id="p-all" hidden>
 <section><h2>গাড়ির ধরন</h2><div id="types" style="display:flex;flex-direction:column;gap:8px"></div></section>
 
 <section><h2>সব রুট</h2><div id="all" style="display:flex;flex-direction:column;gap:8px"></div></section>
@@ -74,7 +101,10 @@ summary{cursor:pointer}
 <p>লেগুনা ও টেম্পু: <a style="color:var(--accent)" href="https://www.ajkerpatrika.com/bangladesh/chattogram/ajptq1yg19ppu">আজকের পত্রিকা, ২৬ নভেম্বর ২০২৬</a>।</p>
 <p>ভাড়া: <a style="color:var(--accent)" href="https://bdnews24.com/bangladesh/vi8979wckd">bdnews24, সেপ্টেম্বর ২০২৬</a>।</p>
 </section>
+<section><h2>ভুল পেয়েছেন?</h2><p class="mute">বাটনে চাপ দিলে একটি ফর্ম কপি হবে। পূরণ করে যেখান থেকে লিংক পেয়েছেন সেই পোস্টের কমেন্টে পাঠান।</p><button id="report" type="button">ভুল জানান / নতুন রুট দিন</button><p id="reported" class="mute" aria-live="polite" style="white-space:pre-line;user-select:all"></p></section>
+</div>
 </main>
+<nav role="tablist"><button data-p="find" role="tab">🔍 রুট খুঁজুন</button><button data-p="fare" role="tab">৳ ভাড়া</button><button data-p="all" role="tab">🚌 সব রুট</button></nav>
 <script>
 const R=[
 ["১","বাস",10,"নিউ মার্কেট,লালদীঘি,আন্দরকিল্লা,সিরাজউদ্দৌলা রোড,চকবাজার,কাপাসগোলা,বাদুড়তলা,বহদ্দারহাট"],
@@ -115,7 +145,6 @@ const fare=(km,t)=>t==="মিনিবাস"?Math.max(5,Math.round(km*2.6)):Ma
 const $=id=>document.getElementById(id);
 const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e};
 const stops=[...new Set(R.flatMap(r=>r.s))].sort((a,b)=>a.localeCompare(b,"bn"));
-for(const id of["from","to"])for(const s of stops)$(id).add(new Option(s,s));
 $("from").value="নিউ মার্কেট";$("to").value="জিইসি";
 const seg=(r,a,b)=>{const i=r.s.indexOf(a),j=r.s.indexOf(b);return i<j?r.s.slice(i,j+1):r.s.slice(j,i+1).reverse()};
 // প্রতিটি গাড়ির আঁকা ছবি
@@ -152,9 +181,10 @@ const price=(r,a,b)=>{const u=U.find(f=>f[3]===r.type&&((f[0]===a&&f[1]===b)||(f
  if(r.type==="লেগুনা"&&r.no==="১৭")return "ভাড়া: কাছে নামলে ৫ টাকা, অনেকে ১০ টাকাও নেয়";
  return "উঠানামা ভাড়া "+bn(MIN[r.type])+" টাকা (দূরে গেলে বেশি হতে পারে)"};
 const head=r=>{const p=el("p");p.append(icon(r.type),el("span","no",r.type+" "+r.no));if(r.note)p.append(el("span","mute","("+r.note+")"));return p};
-const leg=(r,a,b)=>{const d=el("div");d.append(head(r),el("p","stops",seg(r,a,b).join(" → ")));const f=el("p","",price(r,a,b));f.style.fontWeight="600";d.append(f);return d};
+const leg=(r,a,b)=>{const d=el("div");const way=el("ol","way");for(const x of seg(r,a,b))way.append(el("li","",x));const f=el("p","fare");price(r,a,b).split(/([০-৯.]+ টাকা)/).forEach((t,i)=>f.append(i%2?el("b","",t):t));d.append(head(r),way,f);return d};
 function search(){
  const a=$("from").value,b=$("to").value,out=$("out");out.replaceChildren();
+ if(!stops.includes(a)||!stops.includes(b)){out.append(el("p","mute","দুটি জায়গা লিখে নিচের তালিকা থেকে বেছে নিন।"));return}
  if(a===b){out.append(el("p","mute","দুটি আলাদা জায়গা বেছে নিন।"));return}
  const direct=R.filter(r=>r.s.includes(a)&&r.s.includes(b)).sort((x,y)=>seg(x,a,b).length-seg(y,a,b).length);
  for(const r of direct){const c=el("div","item");c.append(leg(r,a,b),el("p","mute","সরাসরি"));out.append(c)}
@@ -179,7 +209,27 @@ for(const t in ART){if(t==="টেম্পু")continue;const c=el("div","item"
 for(const r of R){const d=el("details","item"),s=el("summary");s.append(icon(r.type),el("span","no",r.type+" "+r.no),r.s[0]+" – "+r.s.at(-1)+(r.note?" ("+r.note+")":""));
  d.append(s,el("p","stops",r.s.join(" → ")));
  if(r.km)d.append(el("p","mute","পুরো রুট "+bn(r.km)+" কিমি, হিসাবমতো ভাড়া প্রায় "+bn(fare(r.km,r.type))+" টাকা"));$("all").append(d)}
-$("from").onchange=$("to").onchange=search;$("km").oninput=calc;
+let active="to";
+const label=()=>$("chiplabel").textContent="জনপ্রিয় জায়গা («"+(active==="from"?"কোথা থেকে":"কোথায়")+"» ঘরে বসবে)";
+const close=()=>{$("from-s").hidden=$("to-s").hidden=true};
+const set=(id,v)=>{$(id).value=v;close();search()};
+for(const id of["from","to"]){const inp=$(id),box=$(id+"-s");
+ const show=q=>{box.replaceChildren();const m=stops.filter(x=>x.includes(q)).sort((x,y)=>y.startsWith(q)-x.startsWith(q));
+  for(const x of m){const b=el("button","",x);b.type="button";b.onclick=()=>set(id,x);box.append(b)}
+  if(!m.length)box.append(el("p","mute"," এই নামে কোনো জায়গা নেই"));box.hidden=false};
+ inp.onfocus=()=>{close();active=id;label();inp.select();show("")};
+ inp.oninput=()=>{show(inp.value.trim().normalize("NFC"));search()};
+ inp.onkeydown=e=>{if(e.key==="Enter"){const f=box.querySelector("button");if(f)f.click();inp.blur()}if(e.key==="Escape")close()}}
+document.addEventListener("pointerdown",e=>{if(!e.target.closest(".combo"))close()});
+document.addEventListener("focusin",e=>{if(!e.target.closest(".combo"))close()});
+for(const x of["নিউ মার্কেট","জিইসি","চকবাজার","আগ্রাবাদ","বহদ্দারহাট","একে খান"]){const b=el("button","",x);b.type="button";b.onclick=()=>set(active,x);$("chips").append(b)}
+label();
+const tabs=[...document.querySelectorAll("nav button")];
+const go=n=>{for(const t of tabs){const on=t.dataset.p===n;t.setAttribute("aria-selected",on);$("p-"+t.dataset.p).hidden=!on}};
+for(const t of tabs)t.onclick=()=>{go(t.dataset.p);scrollTo(0,0)};go("find");
+$("report").onclick=()=>{const t="লোকাল গাড়ি - তথ্য\nগাড়ি ও নম্বর:\nকোথা থেকে:\nকোথায়:\nভাড়া:\nকী ভুল বা নতুন:";
+ const show=()=>$("reported").textContent="নিচের লেখাটি নিজে কপি করুন:\n"+t;
+ try{navigator.clipboard.writeText(t).then(()=>$("reported").textContent="কপি হয়েছে। কমেন্টে পেস্ট করে পূরণ করুন।",show)}catch(e){show()}};$("km").oninput=calc;
 $("swap").onclick=()=>{const t=$("from").value;$("from").value=$("to").value;$("to").value=t;search()};
 search();calc();
 </script>
