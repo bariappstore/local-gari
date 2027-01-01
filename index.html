@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta property="og:title" content="লোকাল গাড়ি">
 <meta property="og:description" content="চট্টগ্রামের বাস, মিনিবাস, লেগুনা ও টেম্পুর রুট আর ভাড়া">
+<meta name="theme-color" content="#0b6e69">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <style>body{margin:0}</style>
 </head>
 <body>
@@ -66,6 +70,9 @@ nav button[aria-selected="true"]{background:var(--accent);color:var(--on)}
 <div class="combo"><label for="to">কোথায়</label><input id="to" autocomplete="off" placeholder="লিখুন, যেমন: জিই"><div class="sug" id="to-s" hidden></div></div>
 <div><p class="mute" id="chiplabel"></p><div class="chips" id="chips"></div></div>
 <button id="swap" type="button">উল্টো দিকে</button>
+<div style="display:flex;gap:8px"><button id="fav" type="button">★ রুট মনে রাখুন</button><button id="share" type="button">↗ শেয়ার করুন</button></div>
+<p id="said" class="mute" aria-live="polite" style="white-space:pre-line;user-select:all"></p>
+<div class="chips" id="favs"></div>
 <div id="out" aria-live="polite" style="display:flex;flex-direction:column;gap:10px"></div>
 </section>
 
@@ -101,6 +108,10 @@ nav button[aria-selected="true"]{background:var(--accent);color:var(--on)}
 <p>লেগুনা ও টেম্পু: <a style="color:var(--accent)" href="https://www.ajkerpatrika.com/bangladesh/chattogram/ajptq1yg19ppu">আজকের পত্রিকা, ২৬ নভেম্বর ২০২৬</a>।</p>
 <p>ভাড়া: <a style="color:var(--accent)" href="https://bdnews24.com/bangladesh/vi8979wckd">bdnews24, সেপ্টেম্বর ২০২৬</a>।</p>
 </section>
+<section><h2>ফোনে অ্যাপের মতো রাখুন</h2><p class="mute">Chrome-এ এই পেজ খুলে মেনু (⋮) থেকে "Add to Home screen" চাপুন। একবার খোলার পর নেট না থাকলেও রুট দেখা যাবে।</p><button id="install" type="button" hidden>হোম স্ক্রিনে যোগ করুন</button></section>
+
+<section><h2>জরুরি</h2><p class="item">বিপদে পড়লে জাতীয় জরুরি সেবা <b>৯৯৯</b> নম্বরে ফোন করুন (ফ্রি)। বেশি ভাড়া নিলে গাড়ির নম্বর লিখে রাখুন এবং বিআরটিএ চট্টগ্রাম অফিসে অভিযোগ করুন।</p></section>
+
 <section><h2>ভুল পেয়েছেন?</h2><p class="mute">বাটনে চাপ দিলে একটি ফর্ম কপি হবে। পূরণ করে যেখান থেকে লিংক পেয়েছেন সেই পোস্টের কমেন্টে পাঠান।</p><button id="report" type="button">ভুল জানান / নতুন রুট দিন</button><p id="reported" class="mute" aria-live="polite" style="white-space:pre-line;user-select:all"></p></section>
 </div>
 </main>
@@ -209,12 +220,14 @@ for(const t in ART){if(t==="টেম্পু")continue;const c=el("div","item"
 for(const r of R){const d=el("details","item"),s=el("summary");s.append(icon(r.type),el("span","no",r.type+" "+r.no),r.s[0]+" – "+r.s.at(-1)+(r.note?" ("+r.note+")":""));
  d.append(s,el("p","stops",r.s.join(" → ")));
  if(r.km)d.append(el("p","mute","পুরো রুট "+bn(r.km)+" কিমি, হিসাবমতো ভাড়া প্রায় "+bn(fare(r.km,r.type))+" টাকা"));$("all").append(d)}
+const EN=new Map(Object.entries({"২ নং গেট":"twonumbergate2nogate","অক্সিজেন":"oxygen","অলংকার":"alankar","আগ্রাবাদ":"agrabad","আন্দরকিল্লা":"anderkilla","ইপিজেড":"epzcepz","একে খান":"akkhan","এয়ারপোর্ট":"airport","ওয়াসা মোড়":"wasa","কদমতলী":"kadamtali","কয়লার ডিপু":"coaldepot","কর্ণফুলী ইপিজেড":"karnaphuliepzkepz","কর্নেল হাট":"colonelhat","কাজীর দেউড়ি":"kazirdewrideuri","কাঠগড়":"kathgarh","কাপাসগোলা":"kapasgola","কাপ্তাই রাস্তার মাথা":"kaptairastarmatha","কালামিয়া বাজার":"kalamiabazar","কালুরঘাট":"kalurghat","কাস্টম হাউস":"customhouse","কুমিরা":"kumira","কোতোয়ালি":"kotwali","গোলপাহাড়":"golpahar","চকবাজার":"chawkbazarchakbazar","চন্দনপুরা":"chandanpura","চৌমুহনী":"chowmuhani","জিইসি":"gec","ঝাউতলা":"jhautala","টাইগারপাস":"tigerpass","ড্রাইডক":"drydock","দামপাড়া":"dampara","দেওয়ানহাট":"dewanhat","নতুন ব্রিজ":"notunbridgenatunnewbridge","নয়াবাজার":"nayabazar","নিউ মার্কেট":"newmarket","নিমতলা":"nimtala","পতেঙ্গা":"patenga","পুরাতন চান্দগাঁও":"puratonchandgaon","প্রবর্তক":"probartak","ফকির হাট":"fakirhat","ফতেয়াবাদ":"fatehabad","ফ্রিপোর্ট":"freeport","ফ্লোটিলা":"flotilla","বড়পোল":"boropolbarapol","বন্দরটিলা":"bandartila","বহদ্দারহাট":"bahaddarhatbohoddarhat","বাদুড়তলা":"badurtala","বায়েজিদ বোস্তামী":"bayezidbostami","বারেক বিল্ডিং":"barikbuilding","ভাটিয়ারী":"bhatiarybhatiari","মাদারবাড়ী":"madarbari","মির্জাপুর":"mirzapur","মুরাদপুর":"muradpur","রাহাত্তারপুল":"rahattarpul","রেলওয়ে স্টেশন":"railwaystation","লালখান বাজার":"lalkhanbazar","লালদীঘি":"laldighi","ষোলো শহর":"sholoshahar","সল্টগোলা":"saltgola","সি অ্যান্ড বি":"candbcnb","সিটি গেট":"citygate","সিডিএ":"cda","সিমেন্ট ক্রসিং":"cementcrossing","সিরাজউদ্দৌলা রোড":"sirajuddaularoad","সী বিচ":"seabeach","স্ট্যান্ডার্ড এশিয়াটিক অয়েল":"standardasiaticoil","হালিশহর":"halishahar"}).map(([k,v])=>[k.normalize("NFC"),v]));
+const match=(x,q)=>{const e=q.toLowerCase().replace(/\s/g,"");return x.normalize("NFC").includes(q)||(/^[a-z0-9]+$/.test(e)&&(EN.get(x.normalize("NFC"))||"").includes(e))};
 let active="to";
 const label=()=>$("chiplabel").textContent="জনপ্রিয় জায়গা («"+(active==="from"?"কোথা থেকে":"কোথায়")+"» ঘরে বসবে)";
 const close=()=>{$("from-s").hidden=$("to-s").hidden=true};
 const set=(id,v)=>{$(id).value=v;close();search()};
 for(const id of["from","to"]){const inp=$(id),box=$(id+"-s");
- const show=q=>{box.replaceChildren();const m=stops.filter(x=>x.includes(q)).sort((x,y)=>y.startsWith(q)-x.startsWith(q));
+ const show=q=>{box.replaceChildren();const m=stops.filter(x=>match(x,q)).sort((x,y)=>y.startsWith(q)-x.startsWith(q));
   for(const x of m){const b=el("button","",x);b.type="button";b.onclick=()=>set(id,x);box.append(b)}
   if(!m.length)box.append(el("p","mute"," এই নামে কোনো জায়গা নেই"));box.hidden=false};
  inp.onfocus=()=>{close();active=id;label();inp.select();show("")};
@@ -224,6 +237,27 @@ document.addEventListener("pointerdown",e=>{if(!e.target.closest(".combo"))close
 document.addEventListener("focusin",e=>{if(!e.target.closest(".combo"))close()});
 for(const x of["নিউ মার্কেট","জিইসি","চকবাজার","আগ্রাবাদ","বহদ্দারহাট","একে খান"]){const b=el("button","",x);b.type="button";b.onclick=()=>set(active,x);$("chips").append(b)}
 label();
+const APP="https://bariappstore.github.io/local-gari/";
+const ok=()=>stops.includes($("from").value)&&stops.includes($("to").value)&&$("from").value!==$("to").value;
+const read=()=>{try{return JSON.parse(localStorage.getItem("favs"))||[]}catch(e){return[]}};
+let favs=read();
+const drawFavs=()=>{$("favs").replaceChildren();for(const [a,b] of favs){const x=el("button","","★ "+a+" → "+b);x.type="button";x.onclick=()=>{$("from").value=a;$("to").value=b;search()};$("favs").append(x)}};
+$("fav").onclick=()=>{if(!ok()){$("said").textContent="আগে দুটি জায়গা বেছে নিন।";return}
+ const a=$("from").value,b=$("to").value,had=favs.some(f=>f[0]===a&&f[1]===b);
+ favs=had?favs.filter(f=>!(f[0]===a&&f[1]===b)):[[a,b],...favs].slice(0,5);
+ try{localStorage.setItem("favs",JSON.stringify(favs))}catch(e){}
+ $("said").textContent=had?"মনে রাখা রুট থেকে সরানো হলো।":"মনে রাখা হলো।";drawFavs()};
+$("share").onclick=()=>{if(!ok()){$("said").textContent="আগে দুটি জায়গা বেছে নিন।";return}
+ const a=$("from").value,b=$("to").value,url=APP+"?f="+encodeURIComponent(a)+"&t="+encodeURIComponent(b),text=a+" থেকে "+b+" কীভাবে যাবেন, লোকাল গাড়িতে দেখুন";
+ const show=()=>$("said").textContent="নিচের লেখাটি কপি করুন:\n"+text+"\n"+url;
+ const copy=()=>{try{navigator.clipboard.writeText(text+"\n"+url).then(()=>$("said").textContent="লিংক কপি হয়েছে।",show)}catch(e){show()}};
+ if(navigator.share)navigator.share({title:"লোকাল গাড়ি",text,url}).catch(e=>{if(e.name!=="AbortError")copy()});else copy()};
+drawFavs();
+const q=new URLSearchParams(location.search);
+if(stops.includes(q.get("f"))&&stops.includes(q.get("t"))){$("from").value=q.get("f");$("to").value=q.get("t")}
+let prompter;addEventListener("beforeinstallprompt",e=>{e.preventDefault();prompter=e;$("install").hidden=false});
+$("install").onclick=()=>{prompter.prompt();$("install").hidden=true};
+if(location.hostname.endsWith("github.io")&&"serviceWorker"in navigator)navigator.serviceWorker.register("sw.js");
 const tabs=[...document.querySelectorAll("nav button")];
 const go=n=>{for(const t of tabs){const on=t.dataset.p===n;t.setAttribute("aria-selected",on);$("p-"+t.dataset.p).hidden=!on}};
 for(const t of tabs)t.onclick=()=>{go(t.dataset.p);scrollTo(0,0)};go("find");
