@@ -60,19 +60,25 @@ nav button[aria-selected="true"]{background:var(--accent);color:var(--on)}
 .way li:first-child::before,.way li:last-child::before{background:var(--accent)}
 .fare{border-top:1px dashed var(--line);padding-top:8px}
 .fare b{font-size:1.5rem;font-family:"Baloo Da 2",sans-serif;color:var(--accent)}
+:root:not(.en-mode) .en{display:none}
+:root.en-mode .bn{display:none}
+.langs{display:flex;justify-content:flex-end;gap:4px}
+.langs button{flex:none;width:auto;min-height:36px;padding:4px 14px;background:var(--card);color:var(--fg);border:1px solid var(--line)}
+.langs button[aria-pressed=true]{background:var(--accent);color:var(--on);border-color:var(--accent)}
 </style>
 <main>
+<div class="langs" role="group" aria-label="ভাষা / Language"><button type="button" data-l="bn" lang="bn">বাংলা</button><button type="button" data-l="en" lang="en">English</button></div>
 <div class="page" id="p-find">
-<header class="hero"><svg viewBox="0 0 360 110" aria-hidden="true"><rect width="360" height="110" fill="#bfe6f2"/><circle cx="310" cy="24" r="13" fill="#ffd34d"/><path d="M0 72Q45 26 95 68Q140 34 200 72Q260 40 360 70V110H0Z" fill="#2f8f5b"/><path d="M200 72H360M262 72V34M262 36L215 72M262 36L240 72M262 36L284 72M262 36L315 72" stroke="#e8f1f1" stroke-width="2.5" fill="none"/><rect y="74" width="360" height="12" fill="#2d7fb0"/><rect y="86" width="360" height="24" fill="#47555a"/><path d="M0 98H360" stroke="#fff" stroke-width="2" stroke-dasharray="14 12"/><g transform="translate(40 58)"><rect width="96" height="34" rx="7" fill="#f4f1e8"/><rect width="96" height="6" rx="3" fill="#d9493a"/><rect y="23" width="96" height="11" fill="#1e8a4c"/><path d="M8 9h14v11H8zM28 9h14v11H28zM48 9h14v11H48zM68 9h20v11H68z" fill="#3d5560"/><circle cx="20" cy="35" r="7" fill="#222"/><circle cx="76" cy="35" r="7" fill="#222"/></g></svg><div><h1>লোকাল গাড়ি</h1><p>চট্টগ্রামে কোন গাড়ি কোথায় যায়, ভাড়া কত</p></div></header>
-<p role="note" style="background:var(--tag);color:var(--tagfg);border-radius:10px;padding:12px;margin:0;font-weight:600">⚠️ বাসে নিজের মোবাইল ও মানিব্যাগ সাবধান।</p>
+<header class="hero"><svg viewBox="0 0 360 110" aria-hidden="true"><rect width="360" height="110" fill="#bfe6f2"/><circle cx="310" cy="24" r="13" fill="#ffd34d"/><path d="M0 72Q45 26 95 68Q140 34 200 72Q260 40 360 70V110H0Z" fill="#2f8f5b"/><path d="M200 72H360M262 72V34M262 36L215 72M262 36L240 72M262 36L284 72M262 36L315 72" stroke="#e8f1f1" stroke-width="2.5" fill="none"/><rect y="74" width="360" height="12" fill="#2d7fb0"/><rect y="86" width="360" height="24" fill="#47555a"/><path d="M0 98H360" stroke="#fff" stroke-width="2" stroke-dasharray="14 12"/><g transform="translate(40 58)"><rect width="96" height="34" rx="7" fill="#f4f1e8"/><rect width="96" height="6" rx="3" fill="#d9493a"/><rect y="23" width="96" height="11" fill="#1e8a4c"/><path d="M8 9h14v11H8zM28 9h14v11H28zM48 9h14v11H48zM68 9h20v11H68z" fill="#3d5560"/><circle cx="20" cy="35" r="7" fill="#222"/><circle cx="76" cy="35" r="7" fill="#222"/></g></svg><div><h1><span class="bn">লোকাল গাড়ি</span><span class="en">Local Gari</span></h1><p><span class="bn">চট্টগ্রামে কোন গাড়ি কোথায় যায়, ভাড়া কত</span><span class="en">Chattogram local buses and tempos: routes and fares</span></p></div></header>
+<p role="note" style="background:var(--tag);color:var(--tagfg);border-radius:10px;padding:12px;margin:0;font-weight:600">⚠️ <span class="bn">বাসে নিজের মোবাইল ও মানিব্যাগ সাবধান।</span><span class="en">Watch your phone and wallet on the bus.</span></p>
 
 <section aria-label="রুট খোঁজা">
-<h2>কোথা থেকে কোথায় যাবেন?</h2>
-<div class="combo"><label for="from">কোথা থেকে</label><input id="from" autocomplete="off" placeholder="লিখুন, যেমন: বহ"><div class="sug" id="from-s" hidden></div></div>
-<div class="combo"><label for="to">কোথায়</label><input id="to" autocomplete="off" placeholder="লিখুন, যেমন: জিই"><div class="sug" id="to-s" hidden></div></div>
+<h2><span class="bn">কোথা থেকে কোথায় যাবেন?</span><span class="en">Where are you going?</span></h2>
+<div class="combo"><label for="from"><span class="bn">কোথা থেকে</span><span class="en">From</span></label><input id="from" autocomplete="off" placeholder="লিখুন, যেমন: বহ"><div class="sug" id="from-s" hidden></div></div>
+<div class="combo"><label for="to"><span class="bn">কোথায়</span><span class="en">To</span></label><input id="to" autocomplete="off" placeholder="লিখুন, যেমন: জিই"><div class="sug" id="to-s" hidden></div></div>
 <div><p class="mute" id="chiplabel"></p><div class="chips" id="chips"></div></div>
-<button id="swap" type="button">উল্টো দিকে</button>
-<div style="display:flex;gap:8px"><button id="fav" type="button">★ রুট মনে রাখুন</button><button id="share" type="button">↗ শেয়ার করুন</button></div>
+<button id="swap" type="button"><span class="bn">উল্টো দিকে</span><span class="en">Reverse</span></button>
+<div style="display:flex;gap:8px"><button id="fav" type="button"><span class="bn">★ রুট মনে রাখুন</span><span class="en">★ Save route</span></button><button id="share" type="button"><span class="bn">↗ শেয়ার করুন</span><span class="en">↗ Share</span></button></div>
 <p id="said" class="mute" aria-live="polite" style="white-space:pre-line;user-select:all"></p>
 <div class="chips" id="favs"></div>
 <div id="out" aria-live="polite" style="display:flex;flex-direction:column;gap:10px"></div>
@@ -81,43 +87,43 @@ nav button[aria-selected="true"]{background:var(--accent);color:var(--on)}
 </div>
 <div class="page" id="p-fare" hidden>
 <section>
-<h2>ভাড়া হিসাব</h2>
-<div class="item"><p><b>উঠানামা ভাড়া (যাত্রীর দেওয়া তথ্য)</b></p><p>বড় বাস ১০ টাকা · মিনিবাস ৫ টাকা · মাহিন্দ্রা টেম্পু ১০ টাকা · লেগুনা ১০ টাকা · লম্বা টেম্পু ৫ টাকা</p><p class="mute">ব্যতিক্রম আছে। চকবাজার–বড়পোল লেগুনায় কাছে নামলে ৫ টাকা, অনেকে ১০ টাকাও নেয়।</p></div>
-<div><label for="km">দূরত্ব (কিলোমিটার)</label><input id="km" type="number" min="0" step="0.5" value="5"></div>
+<h2><span class="bn">ভাড়া হিসাব</span><span class="en">Fare estimate</span></h2>
+<div class="item"><p><b><span class="bn">উঠানামা ভাড়া (যাত্রীর দেওয়া তথ্য)</span><span class="en">Minimum fare (reported by a passenger)</span></b></p><p><span class="bn">বড় বাস ১০ টাকা · মিনিবাস ৫ টাকা · মাহিন্দ্রা টেম্পু ১০ টাকা · লেগুনা ১০ টাকা · লম্বা টেম্পু ৫ টাকা</span><span class="en">Big bus Tk 10 · Minibus Tk 5 · Mahindra tempo Tk 10 · Leguna Tk 10 · Long tempo Tk 5</span></p><p class="mute"><span class="bn">ব্যতিক্রম আছে। চকবাজার–বড়পোল লেগুনায় কাছে নামলে ৫ টাকা, অনেকে ১০ টাকাও নেয়।</span><span class="en">There are exceptions. On the Chawkbazar–Boropol leguna a short ride is Tk 5, though many charge Tk 10.</span></p></div>
+<div><label for="km"><span class="bn">দূরত্ব (কিলোমিটার)</span><span class="en">Distance (km)</span></label><input id="km" type="number" min="0" step="0.5" value="5"></div>
 <div id="fare" class="item" aria-live="polite"></div>
-<p class="mute">২২ সেপ্টেম্বর ২০২৬ থেকে কার্যকর ডিজেলচালিত গাড়ির সরকারি হার: বাস ২.৭০ টাকা/কিমি (সর্বনিম্ন ১০), মিনিবাস ২.৬০ টাকা/কিমি (সরকারি সর্বনিম্ন ৮; হিসাবে যাত্রীর জানানো ৫ ধরা হয়েছে)। গ্যাসচালিত গাড়িতে এই নতুন হার প্রযোজ্য নয়। </p>
+<p class="mute"><span class="bn">২২ সেপ্টেম্বর ২০২৬ থেকে কার্যকর ডিজেলচালিত গাড়ির সরকারি হার: বাস ২.৭০ টাকা/কিমি (সর্বনিম্ন ১০), মিনিবাস ২.৬০ টাকা/কিমি (সরকারি সর্বনিম্ন ৮; হিসাবে যাত্রীর জানানো ৫ ধরা হয়েছে)। গ্যাসচালিত গাড়িতে এই নতুন হার প্রযোজ্য নয়। </span><span class="en">Official rate for diesel vehicles from 22 September 2026: bus Tk 2.70/km (minimum 10), minibus Tk 2.60/km (official minimum 8; the passenger-reported 5 is used here). The new rate does not apply to gas-run vehicles.</span></p>
 </section>
 
-<section><h2>ভাড়ার তালিকা</h2><div id="fares" style="display:flex;flex-direction:column;gap:8px"></div></section>
+<section><h2><span class="bn">ভাড়ার তালিকা</span><span class="en">Known fares</span></h2><div id="fares" style="display:flex;flex-direction:column;gap:8px"></div></section>
 
-<section><h2>বড় বাসের সরকারি ভাড়া চার্ট</h2>
-<div><label for="cr">রুট</label><select id="cr"></select></div>
-<div><label for="ca">কোথা থেকে</label><select id="ca"></select></div>
-<div><label for="cb">কোথায়</label><select id="cb"></select></div>
+<section><h2><span class="bn">বড় বাসের সরকারি ভাড়া চার্ট</span><span class="en">Official big bus fare chart</span></h2>
+<div><label for="cr"><span class="bn">রুট</span><span class="en">Route</span></label><select id="cr"></select></div>
+<div><label for="ca"><span class="bn">কোথা থেকে</span><span class="en">From</span></label><select id="ca"></select></div>
+<div><label for="cb"><span class="bn">কোথায়</span><span class="en">To</span></label><select id="cb"></select></div>
 <div id="cf" class="item" aria-live="polite"></div>
-<p class="mute">বিআরটিএর ২৩ এপ্রিল ২০২৬ তারিখের চার্ট (ডিজেলচালিত, প্রতি কিমি ২.৫৩ টাকা)। ২২ সেপ্টেম্বর থেকে হার ২.৭০ টাকা হওয়ায় এখন কিছুটা বেশি নিতে পারে। চার্টে রুট থাকা মানেই ওই পথে এখন বাস চলছে, তা নয়।</p></section>
+<p class="mute"><span class="bn">বিআরটিএর ২৩ এপ্রিল ২০২৬ তারিখের চার্ট (ডিজেলচালিত, প্রতি কিমি ২.৫৩ টাকা)। ২২ সেপ্টেম্বর থেকে হার ২.৭০ টাকা হওয়ায় এখন কিছুটা বেশি নিতে পারে। চার্টে রুট থাকা মানেই ওই পথে এখন বাস চলছে, তা নয়।</span><span class="en">BRTA chart dated 23 April 2026 (diesel, Tk 2.53 per km). The rate rose to Tk 2.70 on 22 September, so you may be charged a little more. A route on the chart does not mean buses run on it now.</span></p></section>
 
 </div>
 <div class="page" id="p-all" hidden>
-<section><h2>গাড়ির ধরন</h2><div id="types" style="display:flex;flex-direction:column;gap:8px"></div></section>
+<section><h2><span class="bn">গাড়ির ধরন</span><span class="en">Vehicle types</span></h2><div id="types" style="display:flex;flex-direction:column;gap:8px"></div></section>
 
-<section><h2>সব রুট</h2><div id="all" style="display:flex;flex-direction:column;gap:8px"></div></section>
+<section><h2><span class="bn">সব রুট</span><span class="en">All routes</span></h2><div id="all" style="display:flex;flex-direction:column;gap:8px"></div></section>
 
 <section class="mute">
-<h2>তথ্যসূত্র</h2>
-<p>বাস রুট: <a style="color:var(--accent)" href="http://blog.bdlove24.com/2022/04/chattogram-city-bus-service-information.html">২০২২ সালের একটি ব্লগ তালিকা</a> (সূত্র হিসেবে আরটিসি, চট্ট মেট্রো উল্লেখ আছে)। রুট বদলে থাকতে পারে।</p>
-<p>মিনিবাস ১–৪ ও ৭, বড় বাস ৬, ৭, ৮, ১০ এবং মেট্রো প্রভাতীর স্টপ: Chittagong Live-এর ফেসবুক ভিডিও।</p>
-<p>লেগুনা ও টেম্পু: <a style="color:var(--accent)" href="https://www.ajkerpatrika.com/bangladesh/chattogram/ajptq1yg19ppu">আজকের পত্রিকা, ২৬ নভেম্বর ২০২৬</a>।</p>
-<p>ভাড়া: <a style="color:var(--accent)" href="https://bdnews24.com/bangladesh/vi8979wckd">bdnews24, সেপ্টেম্বর ২০২৬</a>।</p>
+<h2><span class="bn">তথ্যসূত্র</span><span class="en">Sources</span></h2>
+<p><span class="bn">বাস রুট: <a style="color:var(--accent)" href="http://blog.bdlove24.com/2022/04/chattogram-city-bus-service-information.html">২০২২ সালের একটি ব্লগ তালিকা</a> (সূত্র হিসেবে আরটিসি, চট্ট মেট্রো উল্লেখ আছে)। রুট বদলে থাকতে পারে।</span><span class="en">Bus routes: <a style="color:var(--accent)" href="http://blog.bdlove24.com/2022/04/chattogram-city-bus-service-information.html">a 2022 blog list</a> (which cites RTC, Chatta Metro). Routes may have changed.</span></p>
+<p><span class="bn">মিনিবাস ১–৪ ও ৭, বড় বাস ৬, ৭, ৮, ১০ এবং মেট্রো প্রভাতীর স্টপ: Chittagong Live-এর ফেসবুক ভিডিও।</span><span class="en">Stops for minibuses 1–4 and 7, big buses 6, 7, 8, 10 and Metro Provati: a Chittagong Live Facebook video.</span></p>
+<p><span class="bn">লেগুনা ও টেম্পু: <a style="color:var(--accent)" href="https://www.ajkerpatrika.com/bangladesh/chattogram/ajptq1yg19ppu">আজকের পত্রিকা, ২৬ নভেম্বর ২০২৬</a>।</span><span class="en">Leguna and tempo: <a style="color:var(--accent)" href="https://www.ajkerpatrika.com/bangladesh/chattogram/ajptq1yg19ppu">Ajker Patrika, 26 November 2026</a>.</span></p>
+<p><span class="bn">ভাড়া: <a style="color:var(--accent)" href="https://bdnews24.com/bangladesh/vi8979wckd">bdnews24, সেপ্টেম্বর ২০২৬</a>।</span><span class="en">Fares: <a style="color:var(--accent)" href="https://bdnews24.com/bangladesh/vi8979wckd">bdnews24, September 2026</a>.</span></p>
 </section>
-<section><h2>ফোনে অ্যাপের মতো রাখুন</h2><p class="mute">Chrome-এ এই পেজ খুলে মেনু (⋮) থেকে "Add to Home screen" চাপুন। একবার খোলার পর নেট না থাকলেও রুট দেখা যাবে।</p><button id="install" type="button" hidden>হোম স্ক্রিনে যোগ করুন</button></section>
+<section><h2><span class="bn">ফোনে অ্যাপের মতো রাখুন</span><span class="en">Keep it on your phone like an app</span></h2><p class="mute"><span class="bn">Chrome-এ এই পেজ খুলে মেনু (⋮) থেকে "Add to Home screen" চাপুন। একবার খোলার পর নেট না থাকলেও রুট দেখা যাবে।</span><span class="en">Open this page in Chrome, then choose "Add to Home screen" from the menu (⋮). After one visit, routes work without internet.</span></p><button id="install" type="button" hidden><span class="bn">হোম স্ক্রিনে যোগ করুন</span><span class="en">Add to home screen</span></button></section>
 
-<section><h2>জরুরি</h2><p class="item">বিপদে পড়লে জাতীয় জরুরি সেবা <b>৯৯৯</b> নম্বরে ফোন করুন (ফ্রি)। বেশি ভাড়া নিলে গাড়ির নম্বর লিখে রাখুন এবং বিআরটিএ চট্টগ্রাম অফিসে অভিযোগ করুন।</p></section>
+<section><h2><span class="bn">জরুরি</span><span class="en">Emergency</span></h2><p class="item"><span class="bn">বিপদে পড়লে জাতীয় জরুরি সেবা <b>৯৯৯</b> নম্বরে ফোন করুন (ফ্রি)। বেশি ভাড়া নিলে গাড়ির নম্বর লিখে রাখুন এবং বিআরটিএ চট্টগ্রাম অফিসে অভিযোগ করুন।</span><span class="en">In danger, call the national emergency service <b>999</b> (free). If you are overcharged, note the vehicle number and complain to the BRTA Chattogram office.</span></p></section>
 
-<section><h2>ভুল পেয়েছেন?</h2><p class="mute">বাটনে চাপ দিলে একটি ফর্ম কপি হবে। পূরণ করে যেখান থেকে লিংক পেয়েছেন সেই পোস্টের কমেন্টে পাঠান।</p><button id="report" type="button">ভুল জানান / নতুন রুট দিন</button><p id="reported" class="mute" aria-live="polite" style="white-space:pre-line;user-select:all"></p></section>
+<section><h2><span class="bn">ভুল পেয়েছেন?</span><span class="en">Found a mistake?</span></h2><p class="mute"><span class="bn">বাটনে চাপ দিলে একটি ফর্ম কপি হবে। পূরণ করে যেখান থেকে লিংক পেয়েছেন সেই পোস্টের কমেন্টে পাঠান।</span><span class="en">The button copies a short form. Fill it in and send it as a comment on the post where you got the link.</span></p><button id="report" type="button"><span class="bn">ভুল জানান / নতুন রুট দিন</span><span class="en">Report a mistake / add a route</span></button><p id="reported" class="mute" aria-live="polite" style="white-space:pre-line;user-select:all"></p></section>
 </div>
 </main>
-<nav role="tablist"><button data-p="find" role="tab">🔍 রুট খুঁজুন</button><button data-p="fare" role="tab">৳ ভাড়া</button><button data-p="all" role="tab">🚌 সব রুট</button></nav>
+<nav role="tablist"><button data-p="find" role="tab">🔍 <span class="bn">রুট খুঁজুন</span><span class="en">Find route</span></button><button data-p="fare" role="tab">৳ <span class="bn">ভাড়া</span><span class="en">Fares</span></button><button data-p="all" role="tab">🚌 <span class="bn">সব রুট</span><span class="en">All routes</span></button></nav>
 <script>
 const R=[
 ["১","বাস",10,"নিউ মার্কেট,লালদীঘি,আন্দরকিল্লা,সিরাজউদ্দৌলা রোড,চকবাজার,কাপাসগোলা,বাদুড়তলা,বহদ্দারহাট"],
@@ -153,12 +159,29 @@ const R=[
 ].map(([no,type,km,s,note])=>({no,type,km,note,s:s.split(",")}));
 // যাত্রীদের জানানো ভাড়া: [জায়গা, জায়গা, টাকা]
 const U=[["নিউ মার্কেট","জিইসি",7,"মিনিবাস"],["জিইসি","নতুন ব্রিজ",30,"মাহিন্দ্রা টেম্পু"],["নিউ মার্কেট","নতুন ব্রিজ",15,"মাহিন্দ্রা টেম্পু"],["কোতোয়ালি","চকবাজার",15,"মাহিন্দ্রা টেম্পু"],["একে খান","জিইসি",20,"মাহিন্দ্রা টেম্পু"],["একে খান","জিইসি",20,"লেগুনা"],["একে খান","জিইসি",10,"মিনিবাস"],["চকবাজার","আগ্রাবাদ",12,"লম্বা টেম্পু"],["চকবাজার","আগ্রাবাদ",15,"লেগুনা","আনুমানিক"]];
-const bn=n=>Number(n).toLocaleString("bn-BD",{maximumFractionDigits:1});
+// ভাষা: ডেটা বাংলায় থাকে, দেখানোর সময় অনুবাদ হয়
+const NAMES=new Map(Object.entries({"২ নং গেট": "2 No. Gate", "অক্সিজেন": "Oxygen", "অলংকার": "Alankar", "আগ্রাবাদ": "Agrabad", "আন্দরকিল্লা": "Anderkilla", "ইপিজেড": "EPZ", "একে খান": "AK Khan", "এয়ারপোর্ট": "Airport", "ওয়াসা মোড়": "WASA Mor", "কদমতলী": "Kadamtali", "কয়লার ডিপু": "Coal Depot", "কর্ণফুলী ইপিজেড": "Karnaphuli EPZ", "কর্নেল হাট": "Colonel Hat", "কাজীর দেউড়ি": "Kazir Dewri", "কাঠগড়": "Kathgar", "কাপাসগোলা": "Kapasgola", "কাপ্তাই রাস্তার মাথা": "Kaptai Rastar Matha", "কালামিয়া বাজার": "Kalamia Bazar", "কালুরঘাট": "Kalurghat", "কাস্টম হাউস": "Custom House", "কুমিরা": "Kumira", "কোতোয়ালি": "Kotwali", "গোলপাহাড়": "Golpahar", "চকবাজার": "Chawkbazar", "চন্দনপুরা": "Chandanpura", "চৌমুহনী": "Chowmuhani", "জিইসি": "GEC", "ঝাউতলা": "Jhautala", "টাইগারপাস": "Tigerpass", "ড্রাইডক": "Dry Dock", "দামপাড়া": "Dampara", "দেওয়ানহাট": "Dewanhat", "নতুন ব্রিজ": "Natun Bridge", "নয়াবাজার": "Naya Bazar", "নিউ মার্কেট": "New Market", "নিমতলা": "Nimtala", "পতেঙ্গা": "Patenga", "পুরাতন চান্দগাঁও": "Puraton Chandgaon", "প্রবর্তক": "Probartak", "ফকির হাট": "Fakir Hat", "ফতেয়াবাদ": "Fatehabad", "ফ্রিপোর্ট": "Freeport", "ফ্লোটিলা": "Flotilla", "বড়পোল": "Boropol", "বন্দরটিলা": "Bandartila", "বহদ্দারহাট": "Bahaddarhat", "বাদুড়তলা": "Badurtala", "বায়েজিদ বোস্তামী": "Bayezid Bostami", "বারেক বিল্ডিং": "Barek Building", "ভাটিয়ারী": "Bhatiary", "মাদারবাড়ী": "Madarbari", "মির্জাপুর": "Mirzapur", "মুরাদপুর": "Muradpur", "রাহাত্তারপুল": "Rahattarpul", "রেলওয়ে স্টেশন": "Railway Station", "লালখান বাজার": "Lalkhan Bazar", "লালদীঘি": "Laldighi", "ষোলো শহর": "Sholoshahar", "সল্টগোলা": "Saltgola", "সি অ্যান্ড বি": "C&B", "সিটি গেট": "City Gate", "সিডিএ": "CDA", "সিমেন্ট ক্রসিং": "Cement Crossing", "সিরাজউদ্দৌলা রোড": "Sirajuddaula Road", "সী বিচ": "Sea Beach", "স্ট্যান্ডার্ড এশিয়াটিক অয়েল": "Standard Asiatic Oil", "হালিশহর": "Halishahar", "রাজাখালী": "Rajakhali", "নাহার সিএনজি": "Nahar CNG", "এক কিলোমিটার": "Ek Kilometer", "ইস্পাহানি মসজিদ": "Ispahani Mosque", "শরাফত পেট্রোল পাম্প": "Sharafat Petrol Pump", "বাস টার্মিনাল": "Bus Terminal", "বহদ্দারহাট পুলিশ বক্স": "Bahaddarhat Police Box", "মেডিকেল": "Medical", "জামালখান": "Jamal Khan", "তিন পোলের মাথা": "Tin Poler Matha", "এনায়েত বাজার": "Enayet Bazar", "বৌদ্ধ মন্দির": "Buddhist Temple", "হামজারবাগ": "Hamzarbag", "বালুছড়া": "Baluchara", "নন্দির হাট": "Nandir Hat", "গরিবুল্লাহ শাহ মাজার": "Garibullah Shah Mazar", "ওয়্যারলেস কলোনি": "Wireless Colony", "ইউএসটিসি": "USTC", "ফকির হাট ওভার ব্রিজ": "Fakir Hat Overbridge", "ফৌজদার হাট": "Faujdar Hat", "বানুর বাজার": "Banur Bazar", "বিএম গেট": "BM Gate", "স্টিল মিল বাজার": "Steel Mill Bazar", "জেলা পুলিশ লাইন": "District Police Lines", "রাজমুকুট": "Rajmukut", "ওয়াপদা গেট": "WAPDA Gate", "ফকির হাট ব্রিজ": "Fakir Hat Bridge", "রুবি গেট": "Ruby Gate", "শেরশাহ কলোনি": "Shershah Colony", "ইস্পাহানি মোড়": "Ispahani Mor", "বন্দর পোস্ট অফিস": "Port Post Office", "কাস্টমস ব্রিজ": "Customs Bridge", "কাস্টম মোড়": "Custom Mor", "স্টিল মিল": "Steel Mill"}).map(([k,v])=>[k.normalize("NFC"),v]));
+const TY={"বাস":"Bus","মিনিবাস":"Minibus","লেগুনা":"Leguna","টেম্পু":"Tempo","লম্বা টেম্পু":"Long tempo","মাহিন্দ্রা টেম্পু":"Mahindra tempo"};
+const NOTE={"খুব কম চলে":"runs rarely","এসি নয়":"not AC","চলতে দেখা যায়নি":"not seen running","কাছে নামলে ৫ টাকা":"Tk 5 for a short ride","আনুমানিক":"approximate"};
+let lang="bn";
+try{lang=localStorage.getItem("lang")||"bn"}catch(e){}
+{const p=new URLSearchParams(location.search).get("lang");if(p)lang=p}
+if(lang!=="en")lang="bn";
+const L=(b,e)=>lang==="en"?e:b;
+const N=x=>L(x,NAMES.get(x.normalize("NFC"))||x);
+const T=x=>L(x,TY[x]||x);
+const NT=x=>L(x,NOTE[x]||x);
+const NO=x=>L(x,x.replace(/[০-৯]/g,d=>"০১২৩৪৫৬৭৮৯".indexOf(d)).replace("মেট্রো প্রভাতী","Metro Provati"));
+const bn=n=>Number(n).toLocaleString(L("bn-BD","en-US"),{maximumFractionDigits:1});
+const tk=n=>L(bn(n)+" টাকা","Tk "+bn(n));
 const fare=(km,t)=>t==="মিনিবাস"?Math.max(5,Math.round(km*2.6)):Math.max(10,Math.round(km*2.7));
 const $=id=>document.getElementById(id);
 const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e};
 const stops=[...new Set(R.flatMap(r=>r.s))].sort((a,b)=>a.localeCompare(b,"bn"));
-$("from").value="নিউ মার্কেট";$("to").value="জিইসি";
+const sorted=()=>[...stops].sort((a,b)=>N(a).localeCompare(N(b),L("bn","en")));
+// ঘরে যা লেখা আছে (যে ভাষায়ই হোক) তা থেকে জায়গাটি বের করা
+const key=id=>{const v=$(id).value.trim().normalize("NFC"),e=v.toLowerCase();return stops.find(s=>s.normalize("NFC")===v||(NAMES.get(s.normalize("NFC"))||"").toLowerCase()===e)||""};
+const put=(a,b)=>{$("from").value=N(a);$("to").value=N(b)};
 const seg=(r,a,b)=>{const i=r.s.indexOf(a),j=r.s.indexOf(b);return i<j?r.s.slice(i,j+1):r.s.slice(j,i+1).reverse()};
 // প্রতিটি গাড়ির আঁকা ছবি
 const wheel=x=>`<circle cx="${x}" cy="31" r="5" fill="#222"/><circle cx="${x}" cy="31" r="2" fill="#ddd"/>`;
@@ -170,7 +193,7 @@ const ART={
 "টেম্পু":`<path d="M12 10H42Q55 13 55 31H12Z" fill="#f2a81d"/><rect x="16" y="14" width="18" height="10" fill="#5a3d05"/><path d="M39 14H45Q49 17 50 23H39Z" fill="#cfeaf5"/>${wheel(21)}${wheel(48)}`,
 "লম্বা টেম্পু":`<path d="M10 7Q12 4 18 4H59Q62 4 62 8V10H10Z" fill="#6d7478"/><path d="M11 10V27M22 10V20M35 10V20M48 10V20M60 10V20" stroke="#1e8a4c" stroke-width="1.5"/><path d="M22 19H61V31H22Z" fill="#1e8a4c"/><path d="M24 28L38 22L44 27L58 22" fill="none" stroke="#f5b81c" stroke-width="2"/><path d="M23 21H60" stroke="#d9493a" stroke-width="1.5"/><path d="M10 11L6 28H12L16 14Z" fill="#1e8a4c"/><path d="M8 27H24V30H8Z" fill="#9aa0a3"/><circle cx="18" cy="15" r="2.5" fill="#8a5a3b"/><path d="M14 27V22L17 18H21V27Z" fill="#40607a"/>${wheel(8)}${wheel(50)}`,
 "মাহিন্দ্রা টেম্পু":`<path d="M5 8Q6 5 11 5H42L46 9H5Z" fill="#26292b"/><path d="M5 9H15V22H5Z" fill="#26292b"/><path d="M5 20H27V31H5Z" fill="#146b55"/><path d="M16 14H21V21H29V25H16ZM30 16H35V21H40V25H30Z" fill="#2456c8"/><path d="M28 9V31" stroke="#146b55" stroke-width="2"/><path d="M41 8H49Q57 14 58 24L54 29H40V23H41Z" fill="#146b55"/><path d="M43 10H49Q53 13 54.5 19H43Z" fill="#cfeaf5"/><circle cx="55" cy="23" r="2.2" fill="#fff3b0"/><path d="M27 29H42" stroke="#146b55" stroke-width="3"/>${wheel(14)}${wheel(52)}`};
-const icon=t=>{const s=el("span","pic");if(ART[t])s.innerHTML=`<svg viewBox="0 0 64 38" width="72" height="43" role="img" aria-label="${t}">${ART[t]}</svg>`;return s};
+const icon=t=>{const s=el("span","pic");if(ART[t])s.innerHTML=`<svg viewBox="0 0 64 38" width="72" height="43" role="img" aria-label="${T(t)}">${ART[t]}</svg>`;return s};
 // বিআরটিএ বড় বাস ভাড়ার চার্ট (২৩ এপ্রিল ২০২৬): "স্টপ:কিলোমিটার"
 const C=Object.entries({
 "১":"নতুন ব্রিজ:0,রাজাখালী:1,কালামিয়া বাজার:2,নাহার সিএনজি:3,এক কিলোমিটার:4,বহদ্দারহাট:5,কাপাসগোলা:6,চকবাজার:6.5,সিরাজউদ্দৌলা রোড:7.5,আন্দরকিল্লা:8,লালদীঘি:9,নিউ মার্কেট:10",
@@ -189,85 +212,103 @@ const official=(no,a,b)=>{const h=C.filter(c=>c.k.has(a)&&c.k.has(b));if(!h.leng
 // প্রতিটি অংশের ভাড়া: জানা থাকলে সেটা, না হলে উঠানামা ভাড়া
 const MIN={"বাস":10,"মিনিবাস":5,"মাহিন্দ্রা টেম্পু":10,"লেগুনা":10,"লম্বা টেম্পু":5};
 const price=(r,a,b)=>{const u=U.find(f=>f[3]===r.type&&((f[0]===a&&f[1]===b)||(f[0]===b&&f[1]===a)));
- if(u)return "ভাড়া "+bn(u[2])+" টাকা"+(u[4]?" ("+u[4]+")":"");
- if(r.type==="বাস"){const o=official(r.no,a,b);if(o)return "সরকারি চার্টে ভাড়া "+bn(o)+" টাকা"}
- if(r.type==="লেগুনা"&&r.no==="১৭")return "ভাড়া: কাছে নামলে ৫ টাকা, অনেকে ১০ টাকাও নেয়";
- return "উঠানামা ভাড়া "+bn(MIN[r.type])+" টাকা (দূরে গেলে বেশি হতে পারে)"};
-const head=r=>{const p=el("p");p.append(icon(r.type),el("span","no",r.type+" "+r.no));if(r.note)p.append(el("span","mute","("+r.note+")"));return p};
-const leg=(r,a,b)=>{const d=el("div");const way=el("ol","way");for(const x of seg(r,a,b))way.append(el("li","",x));const f=el("p","fare");price(r,a,b).split(/([০-৯.]+ টাকা)/).forEach((t,i)=>f.append(i%2?el("b","",t):t));d.append(head(r),way,f);return d};
+ if(u)return L("ভাড়া ","Fare ")+tk(u[2])+(u[4]?" ("+NT(u[4])+")":"");
+ if(r.type==="বাস"){const o=official(r.no,a,b);if(o)return L("সরকারি চার্টে ভাড়া ","Official chart fare ")+tk(o)}
+ if(r.type==="লেগুনা"&&r.no==="১৭")return L("ভাড়া: কাছে নামলে ৫ টাকা, অনেকে ১০ টাকাও নেয়","Fare: Tk 5 for a short ride, many charge Tk 10");
+ return L("উঠানামা ভাড়া ","Minimum fare ")+tk(MIN[r.type])+L(" (দূরে গেলে বেশি হতে পারে)"," (may be more for longer trips)")};
+const label4=r=>(T(r.type)+" "+NO(r.no)).trim();
+const head=r=>{const p=el("p");p.append(icon(r.type),el("span","no",label4(r)));if(r.note)p.append(el("span","mute","("+NT(r.note)+")"));return p};
+const leg=(r,a,b)=>{const d=el("div");const way=el("ol","way");for(const x of seg(r,a,b))way.append(el("li","",N(x)));const f=el("p","fare");price(r,a,b).split(/([০-৯.]+ টাকা|Tk [0-9.,]*[0-9])/).forEach((t,i)=>f.append(i%2?el("b","",t):t));d.append(head(r),way,f);return d};
 function search(){
- const a=$("from").value,b=$("to").value,out=$("out");out.replaceChildren();
- if(!stops.includes(a)||!stops.includes(b)){out.append(el("p","mute","দুটি জায়গা লিখে নিচের তালিকা থেকে বেছে নিন।"));return}
- if(a===b){out.append(el("p","mute","দুটি আলাদা জায়গা বেছে নিন।"));return}
+ const a=key("from"),b=key("to"),out=$("out");out.replaceChildren();
+ if(!a||!b){out.append(el("p","mute",L("দুটি জায়গা লিখে নিচের তালিকা থেকে বেছে নিন।","Type both places and pick them from the list.")));return}
+ if(a===b){out.append(el("p","mute",L("দুটি আলাদা জায়গা বেছে নিন।","Pick two different places.")));return}
  const direct=R.filter(r=>r.s.includes(a)&&r.s.includes(b)).sort((x,y)=>seg(x,a,b).length-seg(y,a,b).length);
- for(const r of direct){const c=el("div","item");c.append(leg(r,a,b),el("p","mute","সরাসরি"));out.append(c)}
+ for(const r of direct){const c=el("div","item");c.append(leg(r,a,b),el("p","mute",L("সরাসরি","Direct")));out.append(c)}
  if(direct.length)return;
  const opts=[];
  for(const x of R.filter(r=>r.s.includes(a)))for(const y of R.filter(r=>r.s.includes(b)))for(const m of x.s)
   if(x!==y&&y.s.includes(m)&&m!==a&&m!==b)opts.push({x,y,m,n:seg(x,a,m).length+seg(y,m,b).length});
  opts.sort((p,q)=>p.n-q.n);
- if(!opts.length){out.append(el("p","mute","এই তালিকায় সরাসরি বা একবার বদলে যাওয়ার রুট পাওয়া যায়নি।"));return}
+ if(!opts.length){out.append(el("p","mute",L("এই তালিকায় সরাসরি বা একবার বদলে যাওয়ার রুট পাওয়া যায়নি।","No direct or one-change route found in this list.")));return}
  const seen=new Set();
  for(const o of opts){const k=o.x.type+o.x.no+o.y.type+o.y.no;if(seen.has(k))continue;seen.add(k);
-  const c=el("div","item");c.append(el("p","mute",o.m+"-এ গাড়ি বদলান"),leg(o.x,a,o.m),leg(o.y,o.m,b));out.append(c);if(seen.size===4)break}
+  const c=el("div","item");c.append(el("p","mute",L(o.m+"-এ গাড়ি বদলান","Change vehicle at "+N(o.m))),leg(o.x,a,o.m),leg(o.y,o.m,b));out.append(c);if(seen.size===4)break}
 }
-function calc(){const k=+$("km").value;$("fare").textContent=k>0?"বাস: আনুমানিক "+bn(fare(k,"বাস"))+" টাকা · মিনিবাস: আনুমানিক "+bn(fare(k,"মিনিবাস"))+" টাকা":"দূরত্ব লিখুন।"}
-for(const u of U){const c=el("div","item");c.append(el("p","",u[0]+" ↔ "+u[1]),el("p","mute",u[3]+" · "+bn(u[2])+" টাকা"+(u[4]?" ("+u[4]+")":"")));c.firstChild.style.fontWeight="600";$("fares").append(c)}
+function calc(){const k=+$("km").value;$("fare").textContent=k>0?L("বাস: আনুমানিক ","Bus: about ")+tk(fare(k,"বাস"))+L(" · মিনিবাস: আনুমানিক "," · Minibus: about ")+tk(fare(k,"মিনিবাস")):L("দূরত্ব লিখুন।","Enter a distance.")}
 function chart(reset){const c=C.find(x=>x.no===$("cr").value);
- if(reset){for(const id of["ca","cb"]){$(id).replaceChildren();for(const n of c.k.keys())$(id).add(new Option(n,n))}$("cb").selectedIndex=c.k.size-1}
- const a=$("ca").value,b=$("cb").value;$("cf").textContent=a===b?"দুটি আলাদা জায়গা বেছে নিন।":"ভাড়া "+bn(chartFare(c,a,b))+" টাকা · দূরত্ব "+bn(Math.abs(c.k.get(a)-c.k.get(b)))+" কিমি"}
-for(const c of C)$("cr").add(new Option(c.no+" নং: "+[...c.k.keys()][0]+" – "+[...c.k.keys()].at(-1),c.no));
-$("cr").onchange=()=>chart(true);$("ca").onchange=$("cb").onchange=()=>chart(false);chart(true);
-for(const t in ART){if(t==="টেম্পু")continue;const c=el("div","item");c.append(icon(t),el("span","",t));$("types").append(c)}
-for(const r of R){const d=el("details","item"),s=el("summary");s.append(icon(r.type),el("span","no",r.type+" "+r.no),r.s[0]+" – "+r.s.at(-1)+(r.note?" ("+r.note+")":""));
- d.append(s,el("p","stops",r.s.join(" → ")));
- if(r.km)d.append(el("p","mute","পুরো রুট "+bn(r.km)+" কিমি, হিসাবমতো ভাড়া প্রায় "+bn(fare(r.km,r.type))+" টাকা"));$("all").append(d)}
+ if(reset){for(const id of["ca","cb"]){$(id).replaceChildren();for(const n of c.k.keys())$(id).add(new Option(N(n),n))}$("cb").selectedIndex=c.k.size-1}
+ const a=$("ca").value,b=$("cb").value;$("cf").textContent=a===b?L("দুটি আলাদা জায়গা বেছে নিন।","Pick two different places."):L("ভাড়া ","Fare ")+tk(chartFare(c,a,b))+L(" · দূরত্ব "," · distance ")+bn(Math.abs(c.k.get(a)-c.k.get(b)))+L(" কিমি"," km")}
+$("cr").onchange=()=>chart(true);$("ca").onchange=$("cb").onchange=()=>chart(false);
+function lists(){
+ for(const id of["fares","types","all"])$(id).replaceChildren();
+ for(const u of U){const c=el("div","item");c.append(el("p","",N(u[0])+" ↔ "+N(u[1])),el("p","mute",T(u[3])+" · "+tk(u[2])+(u[4]?" ("+NT(u[4])+")":"")));c.firstChild.style.fontWeight="600";$("fares").append(c)}
+ const sel=[$("cr").value,$("ca").value,$("cb").value];
+ $("cr").replaceChildren();
+ for(const c of C){const s=[...c.k.keys()];$("cr").add(new Option(L(c.no+" নং: ","No. "+NO(c.no)+": ")+N(s[0])+" – "+N(s.at(-1)),c.no))}
+ if(sel[0])$("cr").value=sel[0];chart(true);
+ if(sel[1]){$("ca").value=sel[1];$("cb").value=sel[2];chart(false)}
+ for(const t in ART){if(t==="টেম্পু")continue;const c=el("div","item");c.append(icon(t),el("span","",T(t)));$("types").append(c)}
+ for(const r of R){const d=el("details","item"),s=el("summary");s.append(icon(r.type),el("span","no",label4(r)),N(r.s[0])+" – "+N(r.s.at(-1))+(r.note?" ("+NT(r.note)+")":""));
+  d.append(s,el("p","stops",r.s.map(N).join(" → ")));
+  if(r.km)d.append(el("p","mute",L("পুরো রুট "+bn(r.km)+" কিমি, হিসাবমতো ভাড়া প্রায় "+tk(fare(r.km,r.type)),"Full route "+bn(r.km)+" km, calculated fare about "+tk(fare(r.km,r.type)))));$("all").append(d)}
+}
 const EN=new Map(Object.entries({"২ নং গেট":"twonumbergate2nogate","অক্সিজেন":"oxygen","অলংকার":"alankar","আগ্রাবাদ":"agrabad","আন্দরকিল্লা":"anderkilla","ইপিজেড":"epzcepz","একে খান":"akkhan","এয়ারপোর্ট":"airport","ওয়াসা মোড়":"wasa","কদমতলী":"kadamtali","কয়লার ডিপু":"coaldepot","কর্ণফুলী ইপিজেড":"karnaphuliepzkepz","কর্নেল হাট":"colonelhat","কাজীর দেউড়ি":"kazirdewrideuri","কাঠগড়":"kathgarh","কাপাসগোলা":"kapasgola","কাপ্তাই রাস্তার মাথা":"kaptairastarmatha","কালামিয়া বাজার":"kalamiabazar","কালুরঘাট":"kalurghat","কাস্টম হাউস":"customhouse","কুমিরা":"kumira","কোতোয়ালি":"kotwali","গোলপাহাড়":"golpahar","চকবাজার":"chawkbazarchakbazar","চন্দনপুরা":"chandanpura","চৌমুহনী":"chowmuhani","জিইসি":"gec","ঝাউতলা":"jhautala","টাইগারপাস":"tigerpass","ড্রাইডক":"drydock","দামপাড়া":"dampara","দেওয়ানহাট":"dewanhat","নতুন ব্রিজ":"notunbridgenatunnewbridge","নয়াবাজার":"nayabazar","নিউ মার্কেট":"newmarket","নিমতলা":"nimtala","পতেঙ্গা":"patenga","পুরাতন চান্দগাঁও":"puratonchandgaon","প্রবর্তক":"probartak","ফকির হাট":"fakirhat","ফতেয়াবাদ":"fatehabad","ফ্রিপোর্ট":"freeport","ফ্লোটিলা":"flotilla","বড়পোল":"boropolbarapol","বন্দরটিলা":"bandartila","বহদ্দারহাট":"bahaddarhatbohoddarhat","বাদুড়তলা":"badurtala","বায়েজিদ বোস্তামী":"bayezidbostami","বারেক বিল্ডিং":"barikbuilding","ভাটিয়ারী":"bhatiarybhatiari","মাদারবাড়ী":"madarbari","মির্জাপুর":"mirzapur","মুরাদপুর":"muradpur","রাহাত্তারপুল":"rahattarpul","রেলওয়ে স্টেশন":"railwaystation","লালখান বাজার":"lalkhanbazar","লালদীঘি":"laldighi","ষোলো শহর":"sholoshahar","সল্টগোলা":"saltgola","সি অ্যান্ড বি":"candbcnb","সিটি গেট":"citygate","সিডিএ":"cda","সিমেন্ট ক্রসিং":"cementcrossing","সিরাজউদ্দৌলা রোড":"sirajuddaularoad","সী বিচ":"seabeach","স্ট্যান্ডার্ড এশিয়াটিক অয়েল":"standardasiaticoil","হালিশহর":"halishahar"}).map(([k,v])=>[k.normalize("NFC"),v]));
-const match=(x,q)=>{const e=q.toLowerCase().replace(/\s/g,"");return x.normalize("NFC").includes(q)||(/^[a-z0-9]+$/.test(e)&&(EN.get(x.normalize("NFC"))||"").includes(e))};
+const match=(x,q)=>{const e=q.toLowerCase().replace(/\s/g,"");return x.normalize("NFC").includes(q)||(NAMES.get(x.normalize("NFC"))||"").toLowerCase().replace(/\s/g,"").includes(e)||(/^[a-z0-9]+$/.test(e)&&(EN.get(x.normalize("NFC"))||"").includes(e))};
 let active="to";
-const label=()=>$("chiplabel").textContent="জনপ্রিয় জায়গা («"+(active==="from"?"কোথা থেকে":"কোথায়")+"» ঘরে বসবে)";
+const label=()=>$("chiplabel").textContent=L("জনপ্রিয় জায়গা («"+(active==="from"?"কোথা থেকে":"কোথায়")+"» ঘরে বসবে)","Popular places (fills the “"+(active==="from"?"From":"To")+"” box)");
 const close=()=>{$("from-s").hidden=$("to-s").hidden=true};
-const set=(id,v)=>{$(id).value=v;close();search()};
+const set=(id,v)=>{$(id).value=N(v);close();search()};
 for(const id of["from","to"]){const inp=$(id),box=$(id+"-s");
- const show=q=>{box.replaceChildren();const m=stops.filter(x=>match(x,q)).sort((x,y)=>y.startsWith(q)-x.startsWith(q));
-  for(const x of m){const b=el("button","",x);b.type="button";b.onclick=()=>set(id,x);box.append(b)}
-  if(!m.length)box.append(el("p","mute"," এই নামে কোনো জায়গা নেই"));box.hidden=false};
+ const show=q=>{box.replaceChildren();const starts=x=>N(x).toLowerCase().startsWith(q.toLowerCase());
+  const m=sorted().filter(x=>match(x,q)).sort((x,y)=>starts(y)-starts(x));
+  for(const x of m){const b=el("button","",N(x));b.type="button";b.onclick=()=>set(id,x);box.append(b)}
+  if(!m.length)box.append(el("p","mute",L(" এই নামে কোনো জায়গা নেই"," No place with this name")));box.hidden=false};
  inp.onfocus=()=>{close();active=id;label();inp.select();show("")};
  inp.oninput=()=>{show(inp.value.trim().normalize("NFC"));search()};
  inp.onkeydown=e=>{if(e.key==="Enter"){const f=box.querySelector("button");if(f)f.click();inp.blur()}if(e.key==="Escape")close()}}
 document.addEventListener("pointerdown",e=>{if(!e.target.closest(".combo"))close()});
 document.addEventListener("focusin",e=>{if(!e.target.closest(".combo"))close()});
-for(const x of["নিউ মার্কেট","জিইসি","চকবাজার","আগ্রাবাদ","বহদ্দারহাট","একে খান"]){const b=el("button","",x);b.type="button";b.onclick=()=>set(active,x);$("chips").append(b)}
-label();
+const chips=()=>{$("chips").replaceChildren();for(const x of["নিউ মার্কেট","জিইসি","চকবাজার","আগ্রাবাদ","বহদ্দারহাট","একে খান"]){const b=el("button","",N(x));b.type="button";b.onclick=()=>set(active,x);$("chips").append(b)}};
 const APP="https://bariappstore.github.io/local-gari/";
-const ok=()=>stops.includes($("from").value)&&stops.includes($("to").value)&&$("from").value!==$("to").value;
+const ok=()=>key("from")&&key("to")&&key("from")!==key("to");
 const read=()=>{try{return JSON.parse(localStorage.getItem("favs"))||[]}catch(e){return[]}};
 let favs=read();
-const drawFavs=()=>{$("favs").replaceChildren();for(const [a,b] of favs){const x=el("button","","★ "+a+" → "+b);x.type="button";x.onclick=()=>{$("from").value=a;$("to").value=b;search()};$("favs").append(x)}};
-$("fav").onclick=()=>{if(!ok()){$("said").textContent="আগে দুটি জায়গা বেছে নিন।";return}
- const a=$("from").value,b=$("to").value,had=favs.some(f=>f[0]===a&&f[1]===b);
+const drawFavs=()=>{$("favs").replaceChildren();for(const [a,b] of favs){const x=el("button","","★ "+N(a)+" → "+N(b));x.type="button";x.onclick=()=>{put(a,b);search()};$("favs").append(x)}};
+$("fav").onclick=()=>{if(!ok()){$("said").textContent=L("আগে দুটি জায়গা বেছে নিন।","Pick two places first.");return}
+ const a=key("from"),b=key("to"),had=favs.some(f=>f[0]===a&&f[1]===b);
  favs=had?favs.filter(f=>!(f[0]===a&&f[1]===b)):[[a,b],...favs].slice(0,5);
  try{localStorage.setItem("favs",JSON.stringify(favs))}catch(e){}
- $("said").textContent=had?"মনে রাখা রুট থেকে সরানো হলো।":"মনে রাখা হলো।";drawFavs()};
-$("share").onclick=()=>{if(!ok()){$("said").textContent="আগে দুটি জায়গা বেছে নিন।";return}
- const a=$("from").value,b=$("to").value,url=APP+"?f="+encodeURIComponent(a)+"&t="+encodeURIComponent(b),text=a+" থেকে "+b+" কীভাবে যাবেন, লোকাল গাড়িতে দেখুন";
- const show=()=>$("said").textContent="নিচের লেখাটি কপি করুন:\n"+text+"\n"+url;
- const copy=()=>{try{navigator.clipboard.writeText(text+"\n"+url).then(()=>$("said").textContent="লিংক কপি হয়েছে।",show)}catch(e){show()}};
- if(navigator.share)navigator.share({title:"লোকাল গাড়ি",text,url}).catch(e=>{if(e.name!=="AbortError")copy()});else copy()};
-drawFavs();
+ $("said").textContent=had?L("মনে রাখা রুট থেকে সরানো হলো।","Removed from saved routes."):L("মনে রাখা হলো।","Saved.");drawFavs()};
+$("share").onclick=()=>{if(!ok()){$("said").textContent=L("আগে দুটি জায়গা বেছে নিন।","Pick two places first.");return}
+ const a=key("from"),b=key("to"),url=APP+"?f="+encodeURIComponent(a)+"&t="+encodeURIComponent(b)+L("","&lang=en"),text=L(a+" থেকে "+b+" কীভাবে যাবেন, লোকাল গাড়িতে দেখুন","How to get from "+N(a)+" to "+N(b)+", see Local Gari");
+ const show=()=>$("said").textContent=L("নিচের লেখাটি কপি করুন:","Copy the text below:")+"\n"+text+"\n"+url;
+ const copy=()=>{try{navigator.clipboard.writeText(text+"\n"+url).then(()=>$("said").textContent=L("লিংক কপি হয়েছে।","Link copied."),show)}catch(e){show()}};
+ if(navigator.share)navigator.share({title:L("লোকাল গাড়ি","Local Gari"),text,url}).catch(e=>{if(e.name!=="AbortError")copy()});else copy()};
 const q=new URLSearchParams(location.search);
-if(stops.includes(q.get("f"))&&stops.includes(q.get("t"))){$("from").value=q.get("f");$("to").value=q.get("t")}
+const first=stops.includes(q.get("f"))&&stops.includes(q.get("t"))?[q.get("f"),q.get("t")]:["নিউ মার্কেট","জিইসি"];
 let prompter;addEventListener("beforeinstallprompt",e=>{e.preventDefault();prompter=e;$("install").hidden=false});
 $("install").onclick=()=>{prompter.prompt();$("install").hidden=true};
 if(location.hostname.endsWith("github.io")&&"serviceWorker"in navigator)navigator.serviceWorker.register("sw.js");
 const tabs=[...document.querySelectorAll("nav button")];
 const go=n=>{for(const t of tabs){const on=t.dataset.p===n;t.setAttribute("aria-selected",on);$("p-"+t.dataset.p).hidden=!on}};
 for(const t of tabs)t.onclick=()=>{go(t.dataset.p);scrollTo(0,0)};go("find");
-$("report").onclick=()=>{const t="লোকাল গাড়ি - তথ্য\nগাড়ি ও নম্বর:\nকোথা থেকে:\nকোথায়:\nভাড়া:\nকী ভুল বা নতুন:";
- const show=()=>$("reported").textContent="নিচের লেখাটি নিজে কপি করুন:\n"+t;
- try{navigator.clipboard.writeText(t).then(()=>$("reported").textContent="কপি হয়েছে। কমেন্টে পেস্ট করে পূরণ করুন।",show)}catch(e){show()}};$("km").oninput=calc;
+$("report").onclick=()=>{const t=L("লোকাল গাড়ি - তথ্য\nগাড়ি ও নম্বর:\nকোথা থেকে:\nকোথায়:\nভাড়া:\nকী ভুল বা নতুন:","Local Gari - info\nVehicle and number:\nFrom:\nTo:\nFare:\nWhat is wrong or new:");
+ const show=()=>$("reported").textContent=L("নিচের লেখাটি নিজে কপি করুন:","Copy this yourself:")+"\n"+t;
+ try{navigator.clipboard.writeText(t).then(()=>$("reported").textContent=L("কপি হয়েছে। কমেন্টে পেস্ট করে পূরণ করুন।","Copied. Paste it in a comment and fill it in."),show)}catch(e){show()}};$("km").oninput=calc;
 $("swap").onclick=()=>{const t=$("from").value;$("from").value=$("to").value;$("to").value=t;search()};
-search();calc();
+function apply(){
+ document.documentElement.classList.toggle("en-mode",lang==="en");
+ document.documentElement.lang=lang;
+ document.title=L("লোকাল গাড়ি","Local Gari");
+ $("from").placeholder=L("লিখুন, যেমন: বহ","Type, e.g. bah");$("to").placeholder=L("লিখুন, যেমন: জিই","Type, e.g. gec");
+ for(const b of document.querySelectorAll(".langs button"))b.setAttribute("aria-pressed",b.dataset.l===lang);
+ for(const id of["said","reported"])$(id).textContent="";
+ close();chips();label();lists();drawFavs();search();calc()}
+for(const b of document.querySelectorAll(".langs button"))b.onclick=()=>{const a=key("from"),c=key("to");lang=b.dataset.l;
+ try{localStorage.setItem("lang",lang)}catch(e){}
+ if(a)$("from").value=N(a);if(c)$("to").value=N(c);apply()};
+put(...first);apply();
 </script>
 
 </body>
